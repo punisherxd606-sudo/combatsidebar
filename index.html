@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMBAT - THE HOUSE OF KONG</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    .widget { 
+      position: relative; 
+      width: 100%; 
+      height: 100%; 
+      cursor: pointer; 
+      display: block; 
+      text-decoration: none;
+      border: 4px solid #8B0000;
+      box-shadow: 
+        0 0 0 2px #ff1a1a,
+        0 0 15px rgba(139, 0, 0, 0.8),
+        inset 0 0 20px rgba(139, 0, 0, 0.3);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    video { 
+      position: absolute; 
+      top: 0; left: 0; 
+      width: 100%; height: 100%; 
+      object-fit: cover; 
+      pointer-events: none; 
+    }
+    .title {
+      position: absolute;
+      top: 34%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.8rem, 8.5vw, 2.8rem);
+      font-weight: 700;
+      color: #ff2222;
+      text-shadow: 
+        0 0 6px #ff0000,
+        0 0 14px #ff0000,
+        0 0 22px #ff2222;
+      z-index: 2;
+      line-height: 1.1;
+      pointer-events: none;
+      letter-spacing: 0.5px;
+      animation: handwritten 4.5s ease-in-out infinite;
+    }
+    @keyframes handwritten {
+      0% { opacity: 0; transform: translateY(10px) rotate(-2.5deg); }
+      12% { opacity: 1; transform: translateY(0) rotate(-1deg); }
+      75% { opacity: 1; transform: translateY(0) rotate(-1deg); }
+      100% { opacity: 0; transform: translateY(-8px) rotate(1.5deg); }
+    }
+    .btn {
+      position: absolute;
+      top: 58%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00e8ff;
+      color: #111;
+      font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+      font-size: clamp(0.9rem, 4.5vw, 1.1rem);
+      font-weight: 900;
+      padding: 0.5em 1.5em;
+      border-radius: 7px;
+      box-shadow: 0 0 12px #00e8ff, 0 0 24px rgba(0,232,255,0.5);
+      white-space: nowrap;
+      z-index: 2;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .widget:hover .btn {
+      background: #ffffff;
+      box-shadow: 0 0 16px #00e8ff, 0 0 32px rgba(0,232,255,0.7);
+    }
+  </style>
+</head>
+<body>
+  <a class="widget" href="https://projectdlab.blogspot.com/p/combat.html" target="_blank" rel="noopener">
+    <video id="vid" autoplay muted loop playsinline webkit-playsinline preload="auto">
+      <source src="https://raw.githubusercontent.com/punisherxd606-sudo/combatsidebar/main/generated_video%20(9)_clean.mp4" type="video/mp4">
+    </video>
+    <div class="title">COMBAT - THE HOUSE OF KONG</div>
+    <div class="btn">CLICK HERE</div>
+  </a>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var video = document.getElementById('vid');
+      if (video) {
+        video.muted = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        var p = video.play();
+        if (p !== undefined) {
+          p.catch(function() {
+            document.body.addEventListener('touchstart', function() {
+              video.play();
+            }, { once: true });
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
